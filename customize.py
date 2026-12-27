@@ -88,6 +88,13 @@ def patch_gradle(app, conf):
         edit(gradle, f"'{old}.scoped.{folder}.debug'", f"'{pkg}.scoped.{folder}'")
 
 
+def patch_repositories(root):
+    # Plugin Android nằm ở kho Google: hỏi kho đó trước, cổng plugin Gradle hỏi sau.
+    edit(root / "settings.gradle",
+         "gradlePluginPortal()\n        google()",
+         "google()\n        gradlePluginPortal()")
+
+
 def patch_strings(res, conf):
     name = conf["APP_NAME"]
     for path in sorted(res.glob("values*/strings.xml")):
@@ -230,6 +237,7 @@ def main():
         die(f"không thấy {res}")
     conf = load_conf()
 
+    patch_repositories(app.parent)
     patch_gradle(app, conf)
     patch_strings(res, conf)
     patch_java(app, conf)

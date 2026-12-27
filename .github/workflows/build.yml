@@ -77,12 +77,23 @@ jobs:
 
       - name: Build APK
         working-directory: upstream
+        shell: bash
         env:
           CF_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           if [ -n "$CF_KEY" ]; then export CURSEFORGE_API_KEY="$CF_KEY"; fi
           bash scripts/languagelist_updater.sh
-          gradle :app_pojavlauncher:assembleDebug
+          # Kho thư viện đôi khi lỗi tạm thời nên thử tối đa 3 lần
+          for attempt in 1 2 3; do
+            gradle :app_pojavlauncher:assembleDebug 2>&1 | tee ../build.log && exit 0
+            if [ "$attempt" != 3 ]; then
+              echo "Lỗi, chờ 60 giây rồi thử lại..."
+              sleep 60
+            fi
+          done
+          echo "===== TÓM TẮT LỖI ====="
+          grep -A20 "What went wrong" ../build.log || tail -n 30 ../build.log
+          exit 1
 
       - name: Đăng APK lên mục Releases
         env:
