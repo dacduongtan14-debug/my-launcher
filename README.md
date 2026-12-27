@@ -1,0 +1,45 @@
+# Launcher Minecraft Java của bạn
+
+Lõi là [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android) (LGPL-3.0). Repo này gắn tên, icon, màu của bạn lên đó, rồi nhờ GitHub build ra APK.
+
+## Cần có
+- Điện thoại Android (nên là chip 64-bit)
+- Termux, cài từ **F-Droid** (bản trên CH Play đã cũ)
+- Tài khoản GitHub (miễn phí)
+- Tài khoản Microsoft **đã mua** Minecraft Java
+
+## Build lần đầu
+1. Tải `my-launcher.zip` về mục Download.
+2. Mở Termux, chạy lần lượt:
+
+```
+termux-setup-storage
+pkg update -y && pkg install -y unzip
+cd ~ && unzip -o /sdcard/Download/my-launcher.zip
+cd my-launcher && bash push.sh
+```
+
+3. Termux hiện một mã. Mở https://github.com/login/device, nhập mã để đăng nhập.
+4. Mở link `.../actions`, chờ đến khi có dấu tích xanh.
+5. Mở link `.../releases`, tải `launcher.apk` và cài (cho phép cài từ nguồn không xác định).
+6. Mở app, đăng nhập Microsoft, chọn phiên bản, bấm **CHƠI**.
+
+## Đổi tên, màu, icon
+- Sửa cấu hình: `nano launcher.conf`
+- Đổi icon (ảnh vuông, từ 512px): `cp /sdcard/Download/icon.png ~/my-launcher/icon.png`
+  Ảnh nền trong suốt được giữ trọn; ảnh đặc (không trong suốt) sẽ bị cắt bớt mép.
+- Đẩy lên để build lại: `bash push.sh`
+
+Cài đè bản mới là được, không mất thế giới, miễn là giữ nguyên `PACKAGE_ID`.
+Đừng gỡ app khi chưa sao lưu: gỡ app có thể mất dữ liệu game.
+
+## Build bị đỏ?
+Mở tab Actions, bấm lần chạy, bấm bước có dấu X, rồi copy khoảng 40 dòng cuối gửi cho mình.
+
+## Ghi chú
+- Java 8 có sẵn trong APK. Java 17/21/25 tự tải khi phiên bản game cần.
+- Tìm mod trên Modrinth dùng được ngay. CurseForge bị tắt, trừ khi bạn thêm secret `CURSEFORGE_API_KEY` trong phần Settings của repo.
+- Máy yếu thì thử bản cũ trước (1.12.2, 1.16.5).
+- APK được ký bằng khóa debug công khai của Amethyst, nên chỉ cài file từ trang Releases của chính bạn.
+- Chia sẻ APK cho người khác thì để repo công khai và giữ file LICENSE.
+- Đây không phải sản phẩm của Mojang hay Microsoft.
