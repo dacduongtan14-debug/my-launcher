@@ -24,6 +24,20 @@ cd my-launcher && bash push.sh
 5. Mở link `.../releases`, tải `launcher.apk` và cài (cho phép cài từ nguồn không xác định).
 6. Mở app, đăng nhập Microsoft, chọn phiên bản, bấm **CHƠI**.
 
+## Giao diện và Mod / Shader
+Màn hình chính và màn Mod / Shader là giao diện riêng, nằm trong thư mục `overlay/`.
+
+Trên màn hình chính bấm **Mod**, **Shader** hoặc **Tài nguyên**, rồi **+ Nhập file** để chọn file trong máy (chọn được nhiều file một lúc).
+
+- **Mod** (`.jar`): cần bản Fabric hoặc Forge đúng đời Minecraft, tạo bằng ô **Thêm phiên bản**. Nút **Tắt / Bật** để thử mod mà không phải xóa.
+- **Shader** (`.zip`): ổn nhất là bản **OptiFine**. Nhập file xong, vào game bật ở Options → Video Settings → Shaders.
+- **Gói tài nguyên** (`.zip`): vào game bật ở Options → Resource Packs.
+- Lõi gốc không hỗ trợ Sodium, nên Iris (cần Sodium) cũng vậy.
+- Các phiên bản dùng chung thư mục thì dùng chung mod. Muốn tách riêng: bấm nút bút chì và đặt "Custom path" khác.
+- Giống nút mở thư mục của bản gốc, phần này cần đã đăng nhập tài khoản Microsoft.
+
+Muốn đổi chữ trên màn hình thì sửa `overlay/app_pojavlauncher/src/main/res/values/ml_strings.xml`.
+
 ## Đổi tên, màu, icon
 - Sửa cấu hình: `nano launcher.conf`
 - Đổi icon (ảnh vuông, từ 512px): `cp /sdcard/Download/icon.png ~/my-launcher/icon.png`
@@ -34,7 +48,7 @@ Cài đè bản mới là được, không mất thế giới, miễn là giữ 
 Đừng gỡ app khi chưa sao lưu: gỡ app có thể mất dữ liệu game.
 
 ## Build bị đỏ?
-Mở tab Actions, bấm lần chạy, bấm bước có dấu X, rồi copy khoảng 40 dòng cuối gửi cho mình.
+Mở tab Actions, bấm lần chạy, bấm bước có dấu X, rồi kéo xuống cuối. Chụp mục **TÓM TẮT LỖI** (hoặc khoảng 40 dòng cuối) gửi cho mình.
 
 ## Ghi chú
 - Java 8 có sẵn trong APK. Java 17/21/25 tự tải khi phiên bản game cần.

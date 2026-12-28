@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màu phụ. Màu chính và màu nền chỉnh trong launcher.conf. -->
+<resources>
+    <color name="ml_card">#1AFFFFFF</color>
+    <color name="ml_bar">#10FFFFFF</color>
+    <color name="ml_ripple">#40FFFFFF</color>
+    <color name="ml_warning">#FFFFC45C</color>
+</resources>

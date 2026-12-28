@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chữ của màn hình chính và màn Mod/Shader. Sửa thoải mái, giữ nguyên %1$s, %2$s... -->
+<resources>
+    <string name="ml_home_hint">Chọn phiên bản ở dưới rồi bấm Chơi</string>
+    <string name="ml_play">Chơi</string>
+    <string name="ml_edit_profile">Sửa phiên bản</string>
+
+    <string name="ml_tile_mods">Mod</string>
+    <string name="ml_tile_shaders">Shader</string>
+    <string name="ml_tile_resourcepacks">Tài nguyên</string>
+    <string name="ml_tile_add_version">Thêm phiên bản</string>
+    <string name="ml_tile_controls">Điều khiển</string>
+    <string name="ml_tile_folder">Thư mục game</string>
+    <string name="ml_tile_jar">Chạy .jar</string>
+    <string name="ml_tile_logs">Gửi log</string>
+    <string name="ml_tile_web">Trang web</string>
+    <string name="ml_tile_discord">Discord</string>
+
+    <string name="ml_content_title">Mod, Shader, Tài nguyên</string>
+    <string name="ml_back">Quay lại</string>
+    <string name="ml_import">+ Nhập file</string>
+    <string name="ml_hint_mods">Nhận file .jar. Mod phải đúng phiên bản Minecraft và đúng loại (Fabric, Forge…).</string>
+    <string name="ml_hint_shaders">Nhận file .zip. Bật trong game: Options → Video Settings → Shaders.</string>
+    <string name="ml_hint_resourcepacks">Nhận file .zip. Bật trong game: Options → Resource Packs.</string>
+    <string name="ml_warn_mods">Bản đang chọn (%1$s) không có Fabric hay Forge nên mod sẽ không chạy. Quay lại và bấm “Thêm phiên bản”.</string>
+    <string name="ml_warn_shaders">Bản đang chọn (%1$s) chưa có OptiFine nên shader có thể không hiện. Cách ổn nhất: quay lại, bấm “Thêm phiên bản” rồi chọn OptiFine.</string>
+    <string name="ml_empty">Chưa có file nào.\nBấm “+ Nhập file” để chọn file trong máy.</string>
+    <string name="ml_folder">Lưu tại: %1$s</string>
+
+    <string name="ml_enable">Bật</string>
+    <string name="ml_disable">Tắt</string>
+    <string name="ml_off">đang tắt</string>
+    <string name="ml_switch_failed">Không bật/tắt được. Có thể đã có một file cùng tên.</string>
+    <string name="ml_delete">Xóa</string>
+    <string name="ml_delete_title">Xóa file này?</string>
+    <string name="ml_delete_message">%1$s sẽ bị xóa khỏi thư mục game.</string>
+    <string name="ml_delete_failed">Không xóa được file.</string>
+
+    <string name="ml_imported">Đã nhập %1$d file.</string>
+    <string name="ml_problems_title">Có file chưa nhập được</string>
+    <string name="ml_error_type">%1$s: không phải file %2$s.</string>
+    <string name="ml_error_broken">%1$s: file bị hỏng hoặc tải chưa xong.</string>
+    <string name="ml_error_copy">%1$s: không chép được (%2$s).</string>
+    <string name="ml_no_profile">Hãy chọn một phiên bản trước.</string>
+    <string name="ml_no_file_picker">Máy không có ứng dụng chọn file.</string>
+
+    <string name="ml_sodium_title">Lưu ý về Sodium</string>
+    <string name="ml_sodium_message">Lõi launcher không hỗ trợ Sodium. Khi bấm Chơi sẽ có cảnh báo, và nút “%1$s” trong đó sẽ XÓA Sodium cùng các mod liên quan (kể cả Iris).\n\nMuốn giữ file thì bấm Tắt ở màn này, hoặc bật “%2$s” trong Cài đặt, mục “%3$s”.</string>
+</resources>

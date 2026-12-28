@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn hình chính khi cầm ngang. Giữ nguyên các id mà MainMenuFragment đang dùng. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fragment_menu_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_app"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="@dimen/_130sdp"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/_6sdp"
+            android:background="@drawable/ml_panel"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp">
+
+            <ImageView
+                android:layout_width="@dimen/_52sdp"
+                android:layout_height="@dimen/_52sdp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_pojav_full" />
+
+            <TextView
+                style="@style/MlHeaderTitle"
+                android:gravity="center"
+                android:paddingTop="@dimen/_6sdp"
+                android:text="@string/app_name" />
+
+            <TextView
+                style="@style/MlHeaderHint"
+                android:gravity="center"
+                android:text="@string/ml_home_hint" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/_3sdp"
+                android:paddingBottom="@dimen/_3sdp"
+                android:paddingEnd="@dimen/_3sdp">
+
+                <LinearLayout style="@style/MlRow">
+
+                    <Button
+                        android:id="@+id/ml_mods_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_mod"
+                        android:text="@string/ml_tile_mods" />
+
+                    <Button
+                        android:id="@+id/ml_shaders_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_shader"
+                        android:text="@string/ml_tile_shaders" />
+
+                    <Button
+                        android:id="@+id/ml_resourcepacks_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_resourcepack"
+                        android:text="@string/ml_tile_resourcepacks" />
+
+                    <Button
+                        android:id="@+id/ml_add_version_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_add_version"
+                        android:text="@string/ml_tile_add_version" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/MlRow">
+
+                    <Button
+                        android:id="@+id/custom_control_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_controls"
+                        android:text="@string/ml_tile_controls" />
+
+                    <Button
+                        android:id="@+id/open_files_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_folder"
+                        android:text="@string/ml_tile_folder" />
+
+                    <Button
+                        android:id="@+id/install_jar_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_jar"
+                        android:text="@string/ml_tile_jar" />
+
+                    <Button
+                        android:id="@+id/share_logs_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_logs"
+                        android:text="@string/ml_tile_logs" />
+                </LinearLayout>
+
+                <!-- Hai nút này tự ẩn khi launcher.conf để trống link -->
+                <LinearLayout style="@style/MlRow">
+
+                    <Button
+                        android:id="@+id/news_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_web"
+                        android:text="@string/ml_tile_web" />
+
+                    <Button
+                        android:id="@+id/discord_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_chat"
+                        android:text="@string/ml_tile_discord" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ml_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_6sdp"
+        android:paddingEnd="@dimen/_6sdp"
+        android:paddingTop="@dimen/_4sdp"
+        android:paddingBottom="@dimen/_4sdp">
+
+        <com.kdt.mcgui.mcVersionSpinner
+            android:id="@+id/mc_version_spinner"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:drawableEnd="@drawable/spinner_arrow"
+            app:drawableEndPadding="@dimen/_1sdp"
+            app:drawableEndSize="@dimen/_12sdp"
+            app:drawableStartIntegerScaling="true"
+            app:drawableStartSize="@dimen/_36sdp" />
+
+        <ImageButton
+            android:id="@+id/edit_profile_button"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="?android:attr/selectableItemBackground"
+            android:contentDescription="@string/ml_edit_profile"
+            android:src="@drawable/ic_edit_profile" />
+
+        <com.kdt.mcgui.MineButton
+            android:id="@+id/play_button"
+            android:layout_width="@dimen/_140sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:text="@string/ml_play"
+            android:textAllCaps="true" />
+    </LinearLayout>
+</LinearLayout>

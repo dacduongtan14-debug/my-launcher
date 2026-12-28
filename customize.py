@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Gắn launcher.conf + icon.png vào mã nguồn Amethyst-Android.
+"""Gắn launcher.conf, icon.png và giao diện trong overlay/ vào mã nguồn Amethyst-Android.
 
 Cách dùng: python3 customize.py <thư-mục-Amethyst-Android>
 Chỉ chạy trên bản mã nguồn mới tải (chạy lần 2 sẽ báo lỗi).
 """
 import colorsys
 import re
+import shutil
 import sys
 import unicodedata
 from pathlib import Path
@@ -14,6 +15,11 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 OLD_ACCENT = "#9649b8"
+# File trong overlay/ được phép ghi đè file gốc; mọi file khác phải là file mới.
+OVERLAY_REPLACES = {
+    "app_pojavlauncher/src/main/res/layout/fragment_launcher.xml",
+    "app_pojavlauncher/src/main/res/layout-land/fragment_launcher.xml",
+}
 
 
 def die(msg):
@@ -95,6 +101,38 @@ def patch_repositories(root):
          "google()\n        gradlePluginPortal()")
 
 
+def apply_overlay(root):
+    """Chép giao diện mới (màn hình chính, màn Mod/Shader) vào mã nguồn."""
+    source = HERE / "overlay"
+    files = sorted(f for f in source.rglob("*") if f.is_file())
+    if not files:
+        die("thiếu thư mục overlay/ bên cạnh customize.py")
+    for file in files:
+        name = file.relative_to(source).as_posix()
+        target = root / name
+        if name in OVERLAY_REPLACES:
+            if not target.is_file():
+                die(f"mã gốc không còn file {name}")
+        elif target.exists():
+            die(f"file {name} đã có sẵn trong mã gốc")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, target)
+
+
+def patch_screens(app):
+    """Đăng ký màn Mod/Shader và gắn nút cho các ô mới trên màn hình chính."""
+    service = '<service android:name=".services.ProgressService"'
+    edit(app / "src/main/AndroidManifest.xml", service,
+         '<activity\n'
+         '            android:name=".ml.ContentManagerActivity"\n'
+         '            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|'
+         'smallestScreenSize|screenLayout|navigation"\n'
+         '            android:exported="false" />\n\n        ' + service)
+    wired = "mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));"
+    edit(app / "src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java", wired,
+         wired + "\n        net.kdt.pojavlaunch.ml.HomeButtons.bind(this, view);")
+
+
 def patch_strings(res, conf):
     name = conf["APP_NAME"]
     for path in sorted(res.glob("values*/strings.xml")):
@@ -127,8 +165,6 @@ def patch_buttons(res, conf):
         hidden.append("news_button")
     if not conf["DISCORD_URL"]:
         hidden.append("discord_button")
-    if len(hidden) == 2:
-        hidden.append("social_divider")
     for layout in ("layout", "layout-land"):
         path = res / layout / "fragment_launcher.xml"
         for view in hidden:
@@ -238,6 +274,8 @@ def main():
     conf = load_conf()
 
     patch_repositories(app.parent)
+    apply_overlay(app.parent)
+    patch_screens(app)
     patch_gradle(app, conf)
     patch_strings(res, conf)
     patch_java(app, conf)
