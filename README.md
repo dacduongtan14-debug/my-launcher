@@ -38,6 +38,22 @@ Trên màn hình chính bấm **Mod**, **Shader** hoặc **Tài nguyên**, rồi
 
 Muốn đổi chữ trên màn hình thì sửa `overlay/app_pojavlauncher/src/main/res/values/ml_strings.xml`.
 
+## Tăng FPS
+Chọn phiên bản, bấm ô **Tăng FPS** trên màn hình chính, rồi chọn một mức:
+
+- **Cân bằng:** tầm nhìn 8 chunk, hình khoảng 720p.
+- **FPS tối đa:** tầm nhìn 5 chunk, hình khoảng 540p, tắt mây và ánh sáng mượt.
+- **Trả lại như cũ:** hoàn lại đúng những mục đã đổi. Cài đặt khác giữ nguyên.
+
+Cả hai mức đều tắt VSync, tắt chế độ hãm hiệu năng (sustained performance), tắt bóng thực thể, dùng đồ họa Nhanh và đặt trần 120 FPS. Nút này không bao giờ tăng tầm nhìn hay độ phân giải cao hơn mức bạn đang để. Khi chơi, launcher cũng xin màn hình chạy ở tần số quét cao nhất.
+
+Xem FPS trong game: bấm nút **Menu** → **Gửi mã phím tùy chỉnh** → **F3**.
+
+Lưu ý:
+- 120 FPS là mức trần, không chắc máy nào cũng đạt. Màn hình phải 120 Hz mới thấy đủ, và bật shader thì FPS giảm nhiều.
+- Máy có thể nóng và tốn pin hơn. Nóng quá rồi giật thì bấm **Trả lại như cũ**.
+- Tầm nhìn, VSync... ghi vào phiên bản đang chọn. Độ phân giải và chế độ hãm hiệu năng là của cả launcher.
+
 ## Đổi tên, màu, icon
 - Sửa cấu hình: `nano launcher.conf`
 - Đổi icon (ảnh vuông, từ 512px): `cp /sdcard/Download/icon.png ~/my-launcher/icon.png`

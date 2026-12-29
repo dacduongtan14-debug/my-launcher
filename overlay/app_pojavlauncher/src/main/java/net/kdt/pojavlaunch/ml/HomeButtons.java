@@ -24,6 +24,10 @@ public final class HomeButtons {
         root.findViewById(R.id.ml_add_version_button).setOnClickListener(
                 v -> Tools.swapFragment(fragment.requireActivity(), ProfileTypeSelectFragment.class,
                         ProfileTypeSelectFragment.TAG, null));
+        // Chỉ chỉnh cài đặt đồ họa nên tài khoản nào cũng dùng được.
+        root.findViewById(R.id.ml_fps_button).setOnClickListener(
+                v -> fragment.requireActivity().startActivity(
+                        new Intent(fragment.requireActivity(), FpsBoostActivity.class)));
     }
 
     private static void open(Activity activity, ContentFiles.Kind kind) {

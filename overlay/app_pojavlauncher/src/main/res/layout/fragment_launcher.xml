@@ -85,6 +85,15 @@
             <LinearLayout style="@style/MlRow">
 
                 <Button
+                    android:id="@+id/ml_fps_button"
+                    style="@style/MlTile"
+                    android:drawableTop="@drawable/ml_ic_fps"
+                    android:text="@string/ml_tile_fps" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/MlRow">
+
+                <Button
                     android:id="@+id/custom_control_button"
                     style="@style/MlTile"
                     android:drawableTop="@drawable/ml_ic_controls"

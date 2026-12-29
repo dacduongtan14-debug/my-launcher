@@ -120,17 +120,22 @@ def apply_overlay(root):
 
 
 def patch_screens(app):
-    """Đăng ký màn Mod/Shader và gắn nút cho các ô mới trên màn hình chính."""
+    """Đăng ký các màn mới, gắn nút cho các ô mới và xin tần số quét cao khi chơi."""
     service = '<service android:name=".services.ProgressService"'
-    edit(app / "src/main/AndroidManifest.xml", service,
-         '<activity\n'
-         '            android:name=".ml.ContentManagerActivity"\n'
-         '            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|'
-         'smallestScreenSize|screenLayout|navigation"\n'
-         '            android:exported="false" />\n\n        ' + service)
+    activities = "".join(
+        '<activity\n'
+        f'            android:name=".ml.{name}"\n'
+        '            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|'
+        'smallestScreenSize|screenLayout|navigation"\n'
+        '            android:exported="false" />\n\n        '
+        for name in ("ContentManagerActivity", "FpsBoostActivity"))
+    edit(app / "src/main/AndroidManifest.xml", service, activities + service)
     wired = "mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));"
     edit(app / "src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java", wired,
          wired + "\n        net.kdt.pojavlaunch.ml.HomeButtons.bind(this, view);")
+    sustained = "getWindow().setSustainedPerformanceMode(PREF_SUSTAINED_PERFORMANCE);"
+    edit(app / "src/main/java/net/kdt/pojavlaunch/MainActivity.java", sustained,
+         sustained + "\n        net.kdt.pojavlaunch.ml.HighRefreshRate.apply(this);")
 
 
 def patch_strings(res, conf):

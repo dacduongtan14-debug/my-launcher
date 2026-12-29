@@ -83,6 +83,12 @@
                         style="@style/MlTile.Land"
                         android:drawableTop="@drawable/ml_ic_add_version"
                         android:text="@string/ml_tile_add_version" />
+
+                    <Button
+                        android:id="@+id/ml_fps_button"
+                        style="@style/MlTile.Land"
+                        android:drawableTop="@drawable/ml_ic_fps"
+                        android:text="@string/ml_tile_fps" />
                 </LinearLayout>
 
                 <LinearLayout style="@style/MlRow">
@@ -110,6 +116,13 @@
                         style="@style/MlTile.Land"
                         android:drawableTop="@drawable/ml_ic_logs"
                         android:text="@string/ml_tile_logs" />
+
+                    <!-- Ô trống để hai hàng thẳng cột với nhau -->
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_margin="@dimen/_3sdp"
+                        android:layout_weight="1" />
                 </LinearLayout>
 
                 <!-- Hai nút này tự ẩn khi launcher.conf để trống link -->

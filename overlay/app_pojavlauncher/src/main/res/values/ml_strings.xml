@@ -15,6 +15,19 @@
     <string name="ml_tile_logs">Gửi log</string>
     <string name="ml_tile_web">Trang web</string>
     <string name="ml_tile_discord">Discord</string>
+    <string name="ml_tile_fps">Tăng FPS</string>
+
+    <string name="ml_fps_screen">Màn hình máy này: tối đa %1$d Hz</string>
+    <string name="ml_fps_screen_low">Mắt chỉ thấy tối đa %1$d FPS, dù game có đếm cao hơn. Nếu máy có chế độ màn hình mượt, hãy bật nó trong Cài đặt của điện thoại.</string>
+    <string name="ml_fps_balanced">Cân bằng</string>
+    <string name="ml_fps_balanced_info">Tầm nhìn 8 chunk, hình khoảng 720p.</string>
+    <string name="ml_fps_max">FPS tối đa</string>
+    <string name="ml_fps_max_info">Tầm nhìn 5 chunk, hình khoảng 540p, tắt mây và ánh sáng mượt.</string>
+    <string name="ml_fps_restore">Trả lại như cũ</string>
+    <string name="ml_fps_done">Đã chỉnh mức “%1$s”, độ phân giải %2$d%%. Quay lại bấm Chơi để thử.</string>
+    <string name="ml_fps_restored">Đã trả lại cài đặt cũ.</string>
+    <string name="ml_fps_failed">Không lưu được: %1$s</string>
+    <string name="ml_fps_tips">Muốn thêm FPS:\n• Tắt shader (shader làm giảm FPS rất nhiều).\n• Dùng bản OptiFine.\n• Đóng app khác, đừng để máy quá nóng.\n\nXem FPS trong game: bấm Menu → Gửi mã phím tùy chỉnh → F3.\nGame được giới hạn ở 120 FPS. Đạt được hay không còn tùy máy.</string>
 
     <string name="ml_content_title">Mod, Shader, Tài nguyên</string>
     <string name="ml_back">Quay lại</string>

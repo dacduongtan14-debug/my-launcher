@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn Tăng FPS -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_app">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/_7sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/ml_back"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="@string/ml_back"
+                android:padding="@dimen/_6sdp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_arrow_back_white" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/_6sdp">
+
+                <TextView
+                    style="@style/MlHeaderTitle"
+                    android:text="@string/ml_tile_fps" />
+
+                <TextView
+                    android:id="@+id/ml_fps_profile"
+                    style="@style/MlHeaderHint"
+                    android:ellipsize="end"
+                    android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/ml_fps_screen"
+            style="@style/MlHeaderHint"
+            android:paddingStart="@dimen/_3sdp"
+            android:paddingTop="@dimen/_6sdp"
+            android:textColor="@color/primary_text" />
+
+        <TextView
+            android:id="@+id/ml_fps_warning"
+            style="@style/MlHeaderHint"
+            android:paddingStart="@dimen/_3sdp"
+            android:textColor="@color/ml_warning"
+            android:visibility="gone" />
+
+        <LinearLayout style="@style/MlRow">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="@dimen/_3sdp"
+                android:layout_weight="1"
+                android:background="@drawable/ml_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/_8sdp">
+
+                <Button
+                    android:id="@+id/ml_fps_balanced"
+                    style="@style/MlAccentButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/ml_fps_balanced" />
+
+                <TextView
+                    style="@style/MlHeaderHint"
+                    android:paddingTop="@dimen/_4sdp"
+                    android:text="@string/ml_fps_balanced_info" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="@dimen/_3sdp"
+                android:layout_weight="1"
+                android:background="@drawable/ml_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/_8sdp">
+
+                <Button
+                    android:id="@+id/ml_fps_max"
+                    style="@style/MlAccentButton"
+                    android:layout_width="match_parent"
+                    android:text="@string/ml_fps_max" />
+
+                <TextView
+                    style="@style/MlHeaderHint"
+                    android:paddingTop="@dimen/_4sdp"
+                    android:text="@string/ml_fps_max_info" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/ml_fps_status"
+            style="@style/MlHeaderHint"
+            android:padding="@dimen/_3sdp"
+            android:textColor="@color/primary_text" />
+
+        <Button
+            android:id="@+id/ml_fps_restore"
+            style="@style/MlAccentButton"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:background="@drawable/ml_tile"
+            android:text="@string/ml_fps_restore" />
+
+        <TextView
+            style="@style/MlHeaderHint"
+            android:paddingStart="@dimen/_3sdp"
+            android:paddingTop="@dimen/_8sdp"
+            android:text="@string/ml_fps_tips" />
+    </LinearLayout>
+</ScrollView>
